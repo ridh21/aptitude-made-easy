@@ -1,0 +1,2131 @@
+% ============================================================
+%  CAT / Codevita 2025 — Mathematical Formula Book  (v3)
+%  Pure black-and-white academic style
+%  Compile: pdflatex twice
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ─────────────────────────────────────────────────
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.6cm, right=2.6cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{array, booktabs}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathmorphing}
+\usepackage{setspace}
+\usepackage{microtype}
+\microtypesetup{nopatch=footnote}
+\usetikzlibrary{matrix}
+
+% ── Spacing globals ──────────────────────────────────────────
+% parskip: space between paragraphs (NO indent)
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% Equation spacing
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+% ── Section / subsection formatting ─────────────────────────
+% Section: bold, large, underlined rule, generous spacing
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection.}{0.5em}{#1}[\vspace{2pt}\titlerule\vspace{2pt}]
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+
+% Subsection: clean academic style
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}{0.6em}{#1}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+% Subsubsection: italic bold
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\itshape}
+  {\thesubsubsection}{0.6em}{#1}
+
+\titlespacing*{\subsubsection}{0pt}{10pt}{5pt}
+
+% ── Formula box ──────────────────────────────────────────────
+% Clean framed box with generous internal spacing
+\newmdenv[
+  linewidth=0.7pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  skipabove=10pt,
+  skipbelow=10pt, 
+  nobreak=false
+]{formulaenv}
+
+% ── List spacing ─────────────────────────────────────────────
+\setlist[itemize]{
+  leftmargin=1.6em,
+  itemsep=3pt,
+  topsep=4pt,
+  parsep=0pt
+}
+\setlist[enumerate]{
+  leftmargin=1.8em,
+  itemsep=3pt,
+  topsep=4pt,
+  parsep=0pt
+}
+
+% ── Header / Footer ──────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textit{Aptitude Forumla Book}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\footnotesize Aptitude Made Easy}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ── TikZ styles ──────────────────────────────────────────────
+\tikzset{
+  BS/.style  = {draw=black, line width=0.9pt},
+  DIM/.style = {<->, >=Stealth, line width=0.8pt},
+  DASH/.style= {draw=black, dashed, line width=0.6pt},
+  ARR/.style = {->, >=Stealth, line width=0.8pt}
+}
+
+% ── Convenience macros ───────────────────────────────────────
+% Insert a labelled diagram centred with some padding
+\newcommand{\cdiag}[1]{%
+  \vspace{10pt}
+  \begin{center}
+  #1
+  \end{center}
+  \vspace{6pt}
+}
+
+% ============================================================
+\begin{document}
+
+% ── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{3.5cm}
+  \rule{\linewidth}{1.5pt}\\[1em]
+  {\LARGE\bfseries Aptitude Formula Book}\\[0.6em]
+  {\large Curated for Placements and Competitive Exams}\\[1em]
+  \rule{\linewidth}{1.5pt}\\[2.5em]
+  {\normalsize\bfseries Topics Covered}\\[1em]
+  \begin{multicols}{2}\raggedright
+  \begin{enumerate}[label=\arabic*., itemsep=4pt]
+    \item Ratio \& Proportion
+    \item Mixture \& Alligations
+    \item Profit, Loss \& Discount
+    \item Simple \& Compound Interest
+    \item Time, Speed, Distance \& Work
+    \item Clocks
+    \item Trains, Boats \& Streams
+    \item Pipes \& Cisterns
+    \item Linear Equations
+    \item Quadratic Equations
+    \item Inequalities
+    \item Progressions \& Series
+    \item Logarithms, Surds \& Indices
+    \item Geometry \& Mensuration
+    \item Set Theory \& Venn Diagrams
+    \item Number System
+    \item Remainder Theorems
+    \item Permutations \& Combinations
+    \item Probability \& Bayes' Theorem
+  \end{enumerate}
+  \end{multicols}
+  \vfill
+  % {\small Source: time4education.com}
+\end{titlepage}
+\clearpage
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ratio \& Proportion}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Scaling a Ratio}
+
+\begin{formulaenv}
+\[
+  \frac{a}{b} = \frac{pa}{pb} = \frac{qa}{qb}, \qquad p,q \neq 0
+\]
+\[
+  \frac{a}{b} = \frac{a/p}{b/p} = \frac{a/q}{b/q}, \qquad p,q \neq 0
+\]
+\end{formulaenv}
+
+\subsection{Comparison of Ratios}
+
+\begin{formulaenv}
+\[
+  \frac{a}{b} = \frac{p}{q} \;\Longleftrightarrow\; aq = bp
+\]
+\[
+  \frac{a}{b} > \frac{p}{q} \;\Longleftrightarrow\; aq > bp \qquad\qquad
+  \frac{a}{b} < \frac{p}{q} \;\Longleftrightarrow\; aq < bp
+\]
+\end{formulaenv}
+
+\subsection{Effect of Adding / Subtracting a Positive Number}
+
+If $a, b, x > 0$:
+\begin{itemize}
+  \item $a > b \;\Rightarrow\; \dfrac{a+x}{b+x} < \dfrac{a}{b}$ \hfill
+        $a < b \;\Rightarrow\; \dfrac{a+x}{b+x} > \dfrac{a}{b}$
+
+  \item $a > b \;\Rightarrow\; \dfrac{a-x}{b-x} > \dfrac{a}{b}$ \hfill
+        $a < b \;\Rightarrow\; \dfrac{a-x}{b-x} < \dfrac{a}{b}$
+\end{itemize}
+
+If $\;\dfrac{a}{p} = \dfrac{b}{q} = \dfrac{c}{r} = \cdots$, \; then $\;a:b:c:\cdots = p:q:r:\cdots$
+
+\subsection{Properties When a/b = c/d}
+
+\begin{formulaenv}
+\begin{enumerate}[label=\textbf{\arabic*.}, topsep=2pt, itemsep=4pt]
+  \item \textbf{Invertendo:}          $\dfrac{b}{a} = \dfrac{d}{c}$
+  \item \textbf{Alternendo:}          $\dfrac{a}{c} = \dfrac{b}{d}$
+  \item \textbf{Componendo:}          $\dfrac{a+b}{b} = \dfrac{c+d}{d}$
+  \item \textbf{Dividendo:}           $\dfrac{a-b}{b} = \dfrac{c-d}{d}$
+  \item \textbf{Componendo-Dividendo:}$\dfrac{a+b}{a-b} = \dfrac{c+d}{c-d}$
+  \item $\dfrac{pa+qb}{ra+sb} = \dfrac{pc+qd}{rc+sd}$ \quad (denominators $\neq 0$)
+\end{enumerate}
+\end{formulaenv}
+
+\subsection{Chain-Ratio Property}
+
+If $\dfrac{a}{b} = \dfrac{c}{d} = \dfrac{e}{f} = \cdots$, each ratio equals:
+\[
+  \frac{a+c+e+\cdots}{b+d+f+\cdots}
+  \;=\;
+  \frac{pa+qc+re+\cdots}{pb+qd+rf+\cdots}
+  \;=\;
+  \left(\frac{p a^n+q c^n+\cdots}{p b^n+q d^n+\cdots}\right)^{\!1/n}
+\]
+
+\textbf{Named ratios:}
+\begin{itemize}
+  \item Duplicate: $a^2 : b^2$ \quad Sub-duplicate: $\sqrt{a} : \sqrt{b}$
+  \item Triplicate: $a^3 : b^3$ \quad Sub-triplicate: $\sqrt[3]{a} : \sqrt[3]{b}$
+\end{itemize}
+
+\subsection{Proportions}
+
+\begin{itemize}
+  \item $a:b = c:d \;\Rightarrow\; ad = bc$ \quad (product of extremes = means)
+  \item Mean proportional: $a:b = b:c \Rightarrow b^2 = ac$
+  \item Continued proportion: $a:b = b:c = c:d = \cdots$
+  \item Third proportional $c$: $a:b = b:c$ \quad Fourth proportional $d$: $a:b = c:d$
+\end{itemize}
+
+\subsection{Variations}
+
+\begin{formulaenv}
+\textbf{Direct:} $\;x \propto y \;\Rightarrow\; x = ky$
+
+\medskip
+\textbf{Inverse:} $\;x \propto \dfrac{1}{y} \;\Rightarrow\; x = \dfrac{k}{y}$
+\end{formulaenv}
+
+$x \propto y,\; y \propto z \;\Rightarrow\; x \propto z$ \qquad
+$x \propto y,\; x \propto z \;\Rightarrow\; x \propto yz$ \qquad
+$a \propto b,\; x \propto y \;\Rightarrow\; ax \propto by$
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Mixture \& Alligations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Alligation Rule}
+
+\begin{formulaenv}
+If $M_1$ and $M_2$ are the values of two components and $M_A$ is the required mean value, then
+
+\[
+\frac{Q_1}{Q_2} =
+\frac{M_2 - M_A}{M_A - M_1}
+\]
+
+\[
+M_A =
+\frac{Q_1 M_1 + Q_2 M_2}{Q_1 + Q_2}
+\]
+\end{formulaenv}
+
+The \textbf{Alligation Cross} provides a quick visual method to obtain the ratio of quantities.
+
+\cdiag{
+\begin{tikzpicture}[scale=1.3]
+
+% Center
+\node[above=6pt, font=\small\bfseries] (M) at (0,0) {$M_A$};
+
+% Top values
+\node (L) at (-3,2) {$M_1$};
+\node[above=2pt] at (L) {\scriptsize Cheaper};
+
+\node (R) at (3,2) {$M_2$};
+\node[above=2pt] at (R) {\scriptsize Dearer};
+
+% Bottom differences
+\node (BL) at (-3,-2) {$M_2 - M_A$};
+\node (BR) at (3,-2) {$M_A - M_1$};
+
+% Cross lines (true alligation cross)
+\draw[ARR] (L) -- (BR);
+\draw[ARR] (R) -- (BL);
+
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+\frac{\text{Quantity of component with } M_1}
+{\text{Quantity of component with } M_2}
+=
+\frac{M_2 - M_A}{M_A - M_1}
+\]
+\end{formulaenv}
+
+\subsection{Mixing Two Mixtures}
+
+If mixture $M_1$ contains substances $S_1:S_2 = a:b$ and mixture $M_2$ contains
+$S_1:S_2 = p:q$, then in the resulting mixture:
+
+\[
+\frac{\text{Quantity of } S_1}{\text{Quantity of } S_2}
+=
+\frac{
+M_1\!\left(\dfrac{a}{a+b}\right) +
+M_2\!\left(\dfrac{p}{p+q}\right)
+}
+{
+M_1\!\left(\dfrac{b}{a+b}\right) +
+M_2\!\left(\dfrac{q}{p+q}\right)
+}
+\]
+
+\subsection{Repeated Replacement}
+
+Container holds $a$ litres of liquid A. Each operation: withdraw $b$ litres, refill with B.
+
+\begin{formulaenv}
+\[
+  \text{Liquid A after }n\text{ operations}
+  = \left(\frac{a - b}{a}\right)^{\!n} \times \text{Initial A}
+\]
+\[
+  \frac{\text{Liquid A}}{\text{Liquid B}} \;\text{after }n\text{ operations}
+  = \frac{\left(\dfrac{a-b}{a}\right)^n}{1 - \left(\dfrac{a-b}{a}\right)^n}
+\]
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Profit, Loss \& Discount}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Definitions}
+
+\begin{itemize}
+  \item \textbf{C.P} = Cost Price \quad \textbf{S.P} = Selling Price \quad \textbf{M.P} = Marked Price
+  \item Profit $= \text{S.P} - \text{C.P}$ (when S.P $>$ C.P)
+  \item Loss $= \text{C.P} - \text{S.P}$ (when C.P $>$ S.P)
+  \item Discount $= \text{M.P} - \text{S.P}$
+\end{itemize}
+
+\subsection{Key Percentage Formulas}
+
+\begin{formulaenv}
+\[
+  \%\text{Profit} = \frac{\text{Profit}}{\text{C.P}} \times 100
+  \qquad
+  \%\text{Loss} = \frac{\text{Loss}}{\text{C.P}} \times 100
+  \qquad
+  \%\text{Discount} = \frac{\text{Discount}}{\text{M.P}} \times 100
+\]
+\end{formulaenv}
+
+\subsection{S.P <-> C.P Conversion}
+
+\begin{formulaenv}
+\[
+  \text{S.P} = \frac{100 + \text{Profit\%}}{100} \times \text{C.P}
+  \qquad\qquad
+  \text{S.P} = \frac{100 - \text{Loss\%}}{100} \times \text{C.P}
+\]
+\[
+  \text{C.P} = \frac{100}{100 + \text{Profit\%}} \times \text{S.P}
+  \qquad\qquad
+  \text{C.P} = \frac{100}{100 - \text{Loss\%}} \times \text{S.P}
+\]
+\end{formulaenv}
+
+\subsection{Special Results}
+
+\begin{itemize}
+  \item Two successive changes of $X\%$ and $Y\%$: \quad Net change $= \left(X + Y + \dfrac{XY}{100}\right)\%$
+
+  \item Same S.P, one at profit $P\%$ and other at loss $P\%$:
+  \[
+    \text{Overall Loss\%} = \frac{P^2}{100}\%
+    \qquad
+    \text{Absolute Loss} = \frac{2P^2 x}{100^2 - P^2}
+    \quad (x = \text{S.P of each})
+  \]
+
+  \item Same C.P, $p\%$ profit and $p\%$ loss $\Rightarrow$ \textbf{No net gain or loss}
+
+  \item False weight: $\;\text{Gain\%} = \dfrac{\text{Claimed} - \text{True}}{\text{True}} \times 100$
+
+  \item Buy $x$ get $y$ free: $\;\%\text{Discount} = \dfrac{y}{x+y} \times 100$
+
+  \item Successive discounts $a\%$ and $b\%$: Resultant $= \left(a + b - \dfrac{ab}{100}\right)\%$
+
+  \item C.P of $x$ articles $=$ S.P of $y$ articles: $\;\%\text{Profit/Loss} = \dfrac{x-y}{y} \times 100$
+\end{itemize}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Simple Interest \& Compound Interest}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Simple Interest}
+
+\begin{formulaenv}
+\[
+  I = \frac{P \times T \times R}{100}
+  \qquad\qquad
+  A = P + I
+\]
+where $P$ = Principal, $T$ = Time (years), $R$ = Rate \% per annum.
+\end{formulaenv}
+
+\subsection{Compound Interest}
+
+\begin{formulaenv}
+\textbf{Annual compounding:}
+\[
+  A = P\!\left(1 + \frac{R}{100}\right)^{\!N}, \qquad I = A - P
+\]
+
+\textbf{Half-yearly compounding:}
+\[
+  A = P\!\left(1 + \frac{R/2}{100}\right)^{\!2N}
+\]
+
+\textbf{Quarterly compounding:}
+\[
+  A = P\!\left(1 + \frac{R/4}{100}\right)^{\!4N}
+\]
+\end{formulaenv}
+
+\subsection{Special CI Cases}
+
+\begin{itemize}
+  \item Different rates $R_1, R_2, R_3$ per year:
+  \[
+    A = P\!\left(1+\frac{R_1}{100}\right)\!\left(1+\frac{R_2}{100}\right)\!\left(1+\frac{R_3}{100}\right)
+  \]
+
+  \item CI $-$ SI (same $P$, $R$, 2 years):
+  \[
+    P = \text{(CI} - \text{SI)} \times \left(\frac{100}{R}\right)^{\!2}
+  \]
+
+  \item Fractional time $N = a + b/c$:
+  \[
+    A = P\!\left(1+\frac{R}{100}\right)^{\!a}\!\left(1+\frac{bR}{100c}\right)
+  \]
+\end{itemize}
+
+\subsection{Present Worth \& Installments}
+
+\begin{formulaenv}
+\textbf{Present Worth of Rs.\,$K$ due $N$ years hence:}
+\[
+  \text{PW} = \frac{K}{\left(1 + \dfrac{R}{100}\right)^{\!N}}
+\]
+
+\textbf{Annual installment} ($P$ borrowed, $n$ years, $r\%$ SI):
+\[
+  x = \frac{P \times 100}{100n + rn\dfrac{(n-1)}{2}}
+\]
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Time, Speed, Distance \& Work}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Speed, Distance, Time}
+
+\begin{formulaenv}
+\[
+  D = S \times T
+  \qquad
+  S = \frac{D}{T}
+  \qquad
+  T = \frac{D}{S}
+  \qquad
+  \text{Average Speed} = \frac{\text{Total Distance}}{\text{Total Time}}
+\]
+\end{formulaenv}
+
+Two-part journey at $(S_1, T_1)$ and $(S_2, T_2)$:
+\[
+  \text{Total Distance} = S_1 T_1 + S_2 T_2
+  \qquad\qquad
+  \text{Avg Speed} = \frac{S_1 T_1 + S_2 T_2}{T_1 + T_2}
+\]
+
+\subsection{Time \& Work}
+
+\begin{itemize}
+  \item X completes work in $n$ days $\Rightarrow$ work per day $= 1/n$
+
+  \item X takes $x$ days, Y takes $y$ days, together:
+  \[
+    \text{Time} = \frac{xy}{x+y} \text{ days}
+  \]
+
+  \item \textbf{M-H-D formula:}
+  \[
+    \frac{M_1 H_1 D_1}{W_1} = \frac{M_2 H_2 D_2}{W_2}
+  \]
+\end{itemize}
+
+\newpage
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Clocks}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Speeds of Hands}
+
+\begin{formulaenv}
+\begin{itemize}[topsep=2pt, itemsep=4pt]
+  \item Hour hand: $0.5^\circ $ per minute
+  \item Minute hand: $6^\circ $ per minute
+  \item Relative speed (minute relative to hour): $5.5^\circ $ per minute
+\end{itemize}
+\end{formulaenv}
+
+\subsection{Angle Between Hands at Time H:M}
+
+\begin{formulaenv}
+\[
+  \theta = \left|\frac{11M}{2} - 30H\right|^{\circ}
+\]
+If result $> 180^\circ $, subtract from $360^\circ $ for the reflex angle.
+\end{formulaenv}
+
+\cdiag{%
+\begin{tikzpicture}[scale=1.0]
+  \draw[BS, line width=1.2pt](0,0) circle(2.2cm);
+  % Hour marks
+  \foreach \a in {0,30,...,330}{
+    \draw[BS]({1.9*sin(\a)},{1.9*cos(\a)}) -- ({2.2*sin(\a)},{2.2*cos(\a)});
+  }
+  % Numbers
+  \foreach \num/\a in {12/0,1/30,2/60,3/90,4/120,5/150,6/180,7/210,8/240,9/270,10/300,11/330}{
+    \node[font=\scriptsize\bfseries] at ({1.6*sin(\a)},{1.6*cos(\a)}) {\num};
+  }
+  % Hour hand (~10 o'clock direction)
+  \draw[BS, line width=2pt, line cap=round](0,0)--({-1.0*sin(60)},{1.0*cos(60)});
+  % Minute hand (pointing to 12)
+  \draw[BS, line width=1.2pt, line cap=round](0,0)--(0,1.55);
+  \fill(0,0) circle(2.5pt);
+  % Annotations
+  \draw[DIM, shorten >=2pt, shorten <=2pt]
+    ({-0.6*sin(60)},{0.6*cos(60)}) -- (0,0)
+    node[midway, right, yshift=-10pt, font=\scriptsize]{Hour};
+  \draw[DIM, shorten >=2pt, shorten <=2pt]
+    (0,0.9) -- (0,1.5)
+    node[midway, right, font=\scriptsize]{Min};
+\end{tikzpicture}%
+}
+
+\subsection{Meetings of Hands (12-Hour Period)}
+
+\begin{itemize}
+  \item Hands \textbf{coincide}: 11 times
+  \item Hands at $\mathbf{180^\circ }$: 11 times
+  \item Hands at $\mathbf{90^\circ }$: 22 times
+  \item Correct clock: hands meet every $\dfrac{720}{11}$ minutes
+\end{itemize}
+
+\subsection{Erroneous Clocks — gains/loses $x$ sec/min}
+
+\begin{itemize}
+  \item Gains/loses $x$ minutes per hour
+  \item Shows correct time again after $\dfrac{720}{x}$ hours
+  \item Same time on dial again: $y = \dfrac{720}{x+1}$ (gains); \quad $y = \dfrac{720}{x-1}$ (loses)
+  \item $h$ correct-clock hours pass: erroneous shows $T = Q + hx$ (gains); $T = Q - hx$ (loses)
+  \item $h$ erroneous-clock hours pass, actual time:
+  \[
+    T = Q + \frac{60h}{60 - x} \;\text{(fast clock)}
+    \qquad
+    T = Q + \frac{60h}{60 + x} \;\text{(slow clock)}
+  \]
+\end{itemize}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Trains, Boats \& Streams}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Trains — Crossing Time}
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.90, every node/.style={font=\small}]
+  % Rail tracks
+  \draw[BS, line width=1.4pt](-5.5,-0.15)--(5.5,-0.15);
+  \draw[BS, line width=1.4pt](-5.5,-0.35)--(5.5,-0.35);
+  % Sleepers
+  \foreach \x in {-5,-4,-3,-2,-1,0,1,2,3,4,5}{
+    \draw[BS, line width=0.5pt](\x,-0.05)--(\x,-0.45);
+  }
+  % Train 1 (left, going right)
+  \draw[BS, rounded corners=3pt, fill=white](-5.2,0)rectangle(-2.2,0.75);
+  \node at (-3.7, 0.375) {$L_1$};
+  \draw[ARR](-2.2, 0.375)--(-1.5, 0.375);
+  \node[above] at (-1.85, 0.375) {\scriptsize$S_1$};
+  % Train 2 (right, going left)
+  \draw[BS, rounded corners=3pt, fill=white](2.2,0)rectangle(5.2,0.75);
+  \node at (3.7, 0.375) {$L_2$};
+  \draw[ARR](2.2, 0.375)--(1.5, 0.375);
+  \node[above] at (1.85, 0.375) {\scriptsize$S_2$};
+  % Brace showing L1 + L2
+  \draw[DIM](-5.2,-0.75)--(5.2,-0.75);
+  \node[below] at (0,-0.8) {Total distance to cross $= L_1 + L_2$};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\[
+  t = \frac{L_1 + L_2}{S_1 + S_2} \quad \text{(opposite directions)}
+  \qquad\qquad
+  t = \frac{L_1 + L_2}{|S_1 - S_2|} \quad \text{(same direction)}
+\]
+\end{formulaenv}
+
+\subsection{Boats \& Streams}
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % River banks
+  \draw[BS, line width=1.2pt](-5, 0.7)--(5, 0.7);
+  \draw[BS, line width=1.2pt](-5,-0.7)--(5,-0.7);
+  % Stream flow arrows
+  \foreach \y in {0.2, -0.2}{
+    \draw[ARR, line width=0.8pt](-3.5,\y)--(3.5,\y);
+  }
+  \node[above] at (0, 0.25) {\scriptsize Stream speed $W \longrightarrow$};
+
+  % Downstream boat (top, moving right)
+  \draw[BS, rounded corners=2pt, fill=white](-2.2,0.85)rectangle(-0.8,1.35);
+  \node at (-1.5, 1.1) {\scriptsize Boat};
+  \draw[ARR](-0.8,1.1)--(-0.1,1.1);
+  \node[right] at (-0.1,1.1) {\scriptsize Downstream $= B+W$};
+
+  % Upstream boat (bottom, moving left)
+  \draw[BS, rounded corners=2pt, fill=white](0.8,-1.35)rectangle(2.2,-0.85);
+  \node at (1.5,-1.1) {\scriptsize Boat};
+  \draw[ARR](0.8,-1.1)--(0.1,-1.1);
+  \node[left] at (0.1,-1.1) {\scriptsize Upstream $= B-W$};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\begin{itemize}[topsep=2pt, itemsep=5pt]
+  \item Downstream speed $= B + W$
+  \item Upstream speed $= B - W$
+  \item $B = \dfrac{\text{Downstream} + \text{Upstream}}{2}$
+        \qquad $W = \dfrac{\text{Downstream} - \text{Upstream}}{2}$
+\end{itemize}
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Pipes \& Cisterns}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  % Tank body
+  \draw[BS, line width=1.0pt](-2,-2.2)rectangle(2,1.5);
+  % Water fill level
+  \fill[black!8](-2,-2.2)rectangle(2,0.3);
+  \draw[DASH](-2,0.3)--(2,0.3);
+  \node at (0,-0.9) {Water};
+  % Inlet pipe (top left)
+  \draw[BS, line width=1.2pt](-1,1.5)--(-1,2.6);
+  \draw[ARR, line width=1.0pt](-1,2.8)--(-1,1.6);
+  \node[above] at (-1,2.9) {\scriptsize Inlet: fills in $x$ hr};
+  % Outlet pipe (bottom right)
+  \draw[BS, line width=1.2pt](1,-2.2)--(1,-3.1);
+  \draw[ARR, line width=1.0pt](1,-2.3)--(1,-3.3);
+  \node[below] at (1,-3.3) {\scriptsize Outlet: empties in $y$ hr};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\begin{itemize}[topsep=2pt, itemsep=5pt]
+  \item Inlet fills in $x$ hr $\Rightarrow$ part filled per hr $= 1/x$
+  \item Outlet empties in $y$ hr $\Rightarrow$ part emptied per hr $= 1/y$
+  \item Both open simultaneously:
+  \[
+    \text{Net filled per hr} = \frac{1}{x} - \frac{1}{y} \quad (y > x)
+    \qquad
+    \text{Net emptied per hr} = \frac{1}{y} - \frac{1}{x} \quad (x > y)
+  \]
+\end{itemize}
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Linear Equations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Two Variables}
+
+For $ax + by = c$ and $mx + ny = p$:
+
+\begin{formulaenv}
+\begin{itemize}[topsep=2pt, itemsep=5pt]
+  \item $\dfrac{a}{m} = \dfrac{b}{n} \neq \dfrac{c}{p}$ \;$\Rightarrow$ Lines \textbf{parallel} $\Rightarrow$ \textbf{No solution}
+  \item $\dfrac{a}{m} \neq \dfrac{b}{n}$ \;$\Rightarrow$ Lines \textbf{intersect} $\Rightarrow$ \textbf{Unique solution}
+  \item $\dfrac{a}{m} = \dfrac{b}{n} = \dfrac{c}{p}$ \;$\Rightarrow$ Lines \textbf{coincident} $\Rightarrow$ \textbf{Infinite solutions}
+\end{itemize}
+\end{formulaenv}
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.80]
+  % ── No solution
+  \begin{scope}[xshift=-5.5cm]
+    \draw[ARR, line width=0.6pt](-1.6,0)--(1.6,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-1.6)--(0,1.6) node[above,font=\tiny]{$y$};
+    \draw[BS](-1.4,-0.9)--(1.4,1.2);
+    \draw[BS](-1.4,-0.2)--(1.4,1.9);
+    \node[font=\scriptsize, align=center] at (0,-2.0){Parallel\\(No solution)};
+  \end{scope}
+  % ── Unique solution
+  \begin{scope}[xshift=0cm]
+    \draw[ARR, line width=0.6pt](-1.6,0)--(1.6,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-1.6)--(0,1.6) node[above,font=\tiny]{$y$};
+    \draw[BS](-1.4,-1.3)--(1.4,1.3);
+    \draw[BS](-1.4,1.1)--(1.4,-1.1);
+    \fill(0,0) circle(3pt);
+    \node[font=\scriptsize, align=center] at (0,-2.0){Intersecting\\(Unique solution)};
+  \end{scope}
+  % ── Infinite solutions
+  \begin{scope}[xshift=5.5cm]
+    \draw[ARR, line width=0.6pt](-1.6,0)--(1.6,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-1.6)--(0,1.6) node[above,font=\tiny]{$y$};
+    \draw[BS, line width=2.0pt](-1.4,-1.0)--(1.4,1.2);
+    \node[font=\scriptsize, align=center] at (0,-2.0){Coincident\\(Infinite solutions)};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\subsection{Three Variables — Cramer's Rule}
+
+For $a_i x + b_i y + c_i z = d_i$, $i=1,2,3$:
+
+\[
+  D =
+  \begin{vmatrix} a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3 \end{vmatrix}
+  \quad
+  D_x =
+  \begin{vmatrix} d_1&b_1&c_1\\d_2&b_2&c_2\\d_3&b_3&c_3 \end{vmatrix}
+  \quad
+  D_y =
+  \begin{vmatrix} a_1&d_1&c_1\\a_2&d_2&c_2\\a_3&d_3&c_3 \end{vmatrix}
+  \quad
+  D_z =
+  \begin{vmatrix} a_1&b_1&d_1\\a_2&b_2&d_2\\a_3&b_3&d_3 \end{vmatrix}
+\]
+
+\begin{itemize}
+  \item $D \neq 0$ $\Rightarrow$ Unique solution: $x = D_x/D$, $y = D_y/D$, $z = D_z/D$
+  \item $D = 0$ and any $D_i \neq 0$ $\Rightarrow$ No solution
+  \item $D = D_x = D_y = D_z = 0$ $\Rightarrow$ Infinitely many solutions
+\end{itemize}
+
+Determinant expansion (cofactor along first row):
+\[
+  D = a_1(b_2 c_3 - c_2 b_3) - b_1(a_2 c_3 - c_2 a_3) + c_1(a_2 b_3 - b_2 a_3)
+\]
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quadratic Equations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+For $ax^2 + bx + c = 0$:
+
+\begin{formulaenv}
+\[
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\]
+\[
+  \text{Sum of roots} = p + q = -\frac{b}{a}
+  \qquad\qquad
+  \text{Product of roots} = pq = \frac{c}{a}
+\]
+\[
+  \text{Discriminant:}\quad D = b^2 - 4ac
+\]
+\end{formulaenv}
+
+\subsection{Nature of Roots}
+
+\begin{itemize}
+  \item $D > 0$ : Two distinct real roots
+  \item $D = 0$ : Two equal (repeated) real roots
+  \item $D < 0$ : Two complex conjugate roots (no real roots)
+  \item $D > 0$ and a perfect square $\Rightarrow$ two distinct rational roots
+\end{itemize}
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.82]
+  % D > 0
+  \begin{scope}[xshift=-5.5cm]
+    \draw[ARR, line width=0.6pt](-2,0)--(2,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-0.4)--(0,2.6) node[above,font=\tiny]{$y$};
+    \draw[BS, domain=-1.8:1.8, samples=60] plot(\x,{0.6*\x*\x-0.6});
+    \fill(-1,0)circle(2.5pt) (1,0)circle(2.5pt);
+    \node[below, font=\scriptsize, align=center] at (0,-0.6){$D>0$\\two real roots};
+  \end{scope}
+  % D = 0
+  \begin{scope}[xshift=0cm]
+    \draw[ARR, line width=0.6pt](-2,0)--(2,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-0.4)--(0,2.6) node[above,font=\tiny]{$y$};
+    \draw[BS, domain=-1.8:1.8, samples=60] plot(\x,{0.6*\x*\x});
+    \fill(0,0)circle(2.5pt);
+    \node[below, font=\scriptsize, align=center] at (0,-0.4){$D=0$\\equal roots};
+  \end{scope}
+  % D < 0
+  \begin{scope}[xshift=5.5cm]
+    \draw[ARR, line width=0.6pt](-2,0)--(2,0) node[right,font=\tiny]{$x$};
+    \draw[ARR, line width=0.6pt](0,-0.4)--(0,2.6) node[above,font=\tiny]{$y$};
+    \draw[BS, domain=-1.8:1.8, samples=60] plot(\x,{0.6*\x*\x+0.5});
+    \node[below, font=\scriptsize, align=center] at (0,-0.4){$D<0$\\no real roots};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\subsection{Minimum / Maximum of $ax^2 + bx + c$}
+
+\begin{formulaenv}
+\[
+  \text{Vertex at}\quad x = -\frac{b}{2a}
+\]
+\[
+  a > 0 \;:\quad \text{Minimum value} = \frac{4ac - b^2}{4a}
+  \qquad\qquad
+  a < 0 \;:\quad \text{Maximum value} = \frac{4ac - b^2}{4a}
+\]
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Inequalities}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Basic Rules}
+
+\begin{formulaenv}
+For real $a, b, Z$:
+\[
+  a > b \;\Rightarrow\; -a < -b
+  \qquad
+  a > b,\; Z>0 \;\Rightarrow\; aZ > bZ
+  \qquad
+  a > b,\; Z<0 \;\Rightarrow\; aZ < bZ
+\]
+\[
+  a > b > 0 \;\Rightarrow\; \frac{1}{a} < \frac{1}{b}
+  \qquad\qquad
+  a > 0 > b \;\Rightarrow\; \frac{1}{a} > \frac{1}{b}
+\]
+\end{formulaenv}
+
+\subsection{Absolute Value Rules}
+
+\begin{formulaenv}
+\[
+  |a| + |b| \geq |a + b|
+  \qquad
+  |a| - |b| \leq |a - b|
+  \qquad
+  |ab| = |a| \cdot |b|
+\]
+\end{formulaenv}
+
+\subsection{AM-GM Inequality}
+
+\begin{formulaenv}
+For any positive real $x$:
+\[
+  x + \frac{1}{x} \geq 2
+  \qquad (\text{equality when } x = 1)
+\]
+For positive reals $a_1, a_2, \ldots, a_n$:
+\[
+  \frac{a_1 + a_2 + \cdots + a_n}{n} \;\geq\; \sqrt[n]{a_1 a_2 \cdots a_n}
+\]
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Progressions \& Series}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Arithmetic Progression (A.P.)}
+
+Sequence: $a,\ a+d,\ a+2d,\ a+3d, \ldots$
+
+\begin{formulaenv}
+\[
+  T_n = a + (n-1)d
+  \qquad\qquad
+  S_n = \frac{n}{2}\bigl[2a + (n-1)d\bigr] = \frac{n}{2}(T_1 + T_n)
+\]
+\[
+  n = \frac{T_n - a}{d} + 1
+  \qquad\qquad
+  \text{AM} = \frac{S_n}{n}
+\]
+\end{formulaenv}
+
+\textbf{Closure:} If $a,b,c,\ldots$ in A.P., then $a \pm k$, $ak$, $a/k$ ($k \neq 0$) sequences are also in A.P.
+
+\subsection{Geometric Progression (G.P.)}
+
+Sequence: $a,\ ar,\ ar^2,\ ar^3, \ldots$
+
+\begin{formulaenv}
+\[
+  T_n = ar^{n-1}
+\]
+\[
+  S_n = \frac{a(r^n-1)}{r-1} \;(r>1)
+  \qquad\qquad
+  S_n = \frac{a(1-r^n)}{1-r} \;(r<1)
+\]
+\[
+  S_\infty = \frac{a}{1-r} \quad (|r|<1)
+  \qquad\qquad
+  \text{GM of }n\text{ terms} = (\text{product})^{1/n}
+\]
+\end{formulaenv}
+
+\textbf{Closure:} If $a,b,c,\ldots$ in G.P., then $ak$, $a/k$ ($k \neq 0$) sequences are also in G.P.
+
+\subsection{Harmonic Progression (H.P.)}
+
+$a,b,c,\ldots$ in H.P. $\Longleftrightarrow$ $1/a,1/b,1/c,\ldots$ in A.P.
+\[
+  T_n^{\text{HP}} = \frac{1}{T_n^{\text{corresponding AP}}}
+\]
+\textbf{Property:} if $a,b,c,d,\ldots$ in H.P., then $a+d > b+c$ and $ad > bc$.
+
+\subsection{Arithmetic-Geometric Series (A.G.P.)}
+
+General term: $[a + (n-1)d]\,r^{n-1}$
+
+\begin{formulaenv}
+\[
+  S_n = \frac{a - [a+(n-1)d]\,r^n}{1-r} + \frac{dr(1-r^{n-1})}{(1-r)^2}
+\]
+\[
+  S_\infty = \frac{a}{1-r} + \frac{dr}{(1-r)^2} \qquad (|r|<1)
+\]
+\end{formulaenv}
+
+\subsection{Relations Among AM, GM, HM}
+
+\begin{formulaenv}
+For positive $a$ and $b$:
+\[
+  \text{AM} = \frac{a+b}{2}
+  \qquad
+  \text{GM} = \sqrt{ab}
+  \qquad
+  \text{HM} = \frac{2ab}{a+b}
+\]
+\[
+  \text{GM}^2 = \text{AM} \times \text{HM}
+  \qquad\qquad
+  \text{AM} \geq \text{GM} \geq \text{HM} \geq 0
+\]
+\end{formulaenv}
+
+\subsection{Inserting Means}
+
+\begin{itemize}
+  \item $n$ AMs between $a$ and $b$: $d = \dfrac{b-a}{n+1}$
+
+  \item $n$ GMs between $a$ and $b$: $r = \left(\dfrac{b}{a}\right)^{\!1/(n+1)}$
+
+  \item HM of $n$ terms: $\displaystyle\text{HM} = \frac{n}{\sum 1/a_i}$
+\end{itemize}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Logarithms, Surds \& Indices}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Laws of Indices}
+
+\begin{formulaenv}
+\[
+  X^m \cdot X^n = X^{m+n}
+  \qquad
+  \frac{X^m}{X^n} = X^{m-n}
+  \qquad
+  X^0 = 1
+  \qquad
+  X^{-n} = \frac{1}{X^n}
+\]
+\[
+  (X^a)^b = X^{ab}
+  \qquad
+  (XY)^a = X^a Y^a
+  \qquad
+  \left(\frac{X}{Y}\right)^m = \frac{X^m}{Y^m}
+  \qquad
+  X^{1/n} = \sqrt[n]{X}
+\]
+\end{formulaenv}
+
+\subsection{Surds}
+
+\begin{itemize}
+  \item Surd: irrational root, e.g.\ $\sqrt{5},\sqrt{7},\sqrt[3]{2}$
+  \item Like surds share the same radicand: $6\sqrt{2} + 3\sqrt{2} = 9\sqrt{2}$
+  \item $a + \sqrt{b} = c + \sqrt{d} \;\Rightarrow\; a = c$ and $b = d$
+  \item Conjugate of $a + \sqrt{b}$ is $a - \sqrt{b}$
+  \item Rationalisation: $\dfrac{1}{\sqrt{N+1} - \sqrt{N}} = \sqrt{N+1} + \sqrt{N}$
+  \item Nested surd: $\sqrt{x + \sqrt{y}} = \sqrt{m} + \sqrt{n}$ where $m+n=x$ and $4mn=y$
+\end{itemize}
+
+\subsection{Laws of Logarithms}
+
+$N = a^x \;\Longleftrightarrow\; x = \log_a N$ \quad (undefined for $N \leq 0$)
+
+\begin{formulaenv}
+\[
+  \log 1 = 0
+  \qquad
+  \log_a a = 1
+  \qquad
+  \log(xy) = \log x + \log y
+  \qquad
+  \log\frac{x}{y} = \log x - \log y
+\]
+\[
+  \log x^c = c\log x
+  \qquad
+  \log_b x = \frac{\log x}{\log b} \;\text{(change of base)}
+  \qquad
+  \log_b a = \frac{1}{\log_a b}
+\]
+\[
+  b^{\log_b c} = c
+  \qquad\qquad
+  \log_x b \cdot \log_b x = 1
+\]
+\end{formulaenv}
+
+\begin{itemize}
+  \item $0 < a < 1$: $\log_a x < \log_a y$ when $x > y$
+  \item $a > 1$: $\log_a x > \log_a y$ when $x > y$
+\end{itemize}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Geometry \& Mensuration}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Coordinate Geometry}
+
+\begin{formulaenv}
+\[
+  D = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}
+  \qquad
+  M = \left(\frac{x_1+x_2}{2},\; \frac{y_1+y_2}{2}\right)
+  \qquad
+  m = \frac{y_2-y_1}{x_2-x_1}
+\]
+\[
+  \text{Parallel: } m_1 = m_2
+  \qquad
+  \text{Perpendicular: } m_1 m_2 = -1
+  \qquad
+  \tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|
+\]
+\end{formulaenv}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+\toprule
+\textbf{Form} & \textbf{Equation} \\
+\midrule
+General & $Ax + By = C$ \\
+Slope-intercept & $y = mx + c$ \\
+Point-slope & $y - y_1 = m(x - x_1)$ \\
+Intercept form & $\dfrac{x}{a} + \dfrac{y}{b} = 1$ \\
+Two-point form & $\dfrac{y-y_1}{y_2-y_1} = \dfrac{x-x_1}{x_2-x_1}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item Perpendicular distance from $(X_0,Y_0)$ to $AX+BY+C=0$: \quad $P = \dfrac{|AX_0+BY_0+C|}{\sqrt{A^2+B^2}}$
+  \item Distance between parallel lines: \quad $D = \dfrac{|C_1-C_2|}{\sqrt{A^2+B^2}}$
+  \item Internal division $m:l$: \quad $\left(\dfrac{lx_2+mx_1}{l+m},\;\dfrac{ly_2+my_1}{l+m}\right)$
+  \item External division $m:l$: \quad $\left(\dfrac{lx_2-mx_1}{l-m},\;\dfrac{ly_2-my_1}{l-m}\right)$
+  \item Centroid: $\left(\dfrac{x_1+x_2+x_3}{3},\;\dfrac{y_1+y_2+y_3}{3}\right)$ \quad
+        Incentre: $\left(\dfrac{ax_1+bx_2+cx_3}{a+b+c},\;\dfrac{ay_1+by_2+cy_3}{a+b+c}\right)$
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Triangle}
+% -----------------------------------------------------------
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.90, every node/.style={font=\small}]
+  \coordinate(A) at (0,0);
+  \coordinate(B) at (5.5,0);
+  \coordinate(C) at (2,3);
+  \draw[BS, line width=1pt](A)--(B)--(C)--cycle;
+  % Height
+  \draw[DASH](C)--(2,0);
+  \draw[BS, line width=0.5pt](1.82,0)--(1.82,0.18)--(2,0.18);
+  % Dimension lines
+  \draw[DIM](0,-0.55)--(5.5,-0.55) node[midway, below]{$b$ (base)};
+  \draw[DIM](5.9,0)--(5.9,3)       node[midway, right]{$h$ (height)};
+  % Labels
+  \node[below left] at (A){$A$};
+  \node[below right] at (B){$B$};
+  \node[above]       at (C){$C$};
+  \node[left, font=\scriptsize] at (0.8,1.6){$c$};
+  \node[right, font=\scriptsize] at (4.0,1.6){$a$};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\textbf{Perimeter} $= a + b + c$, \quad semi-perimeter $s = \dfrac{a+b+c}{2}$
+
+\medskip
+\textbf{Area} $= \dfrac{1}{2}bh = \sqrt{s(s-a)(s-b)(s-c)} = \dfrac{1}{2}ab\sin C = \dfrac{abc}{4R} = rs$
+
+\medskip
+Inradius $r = \dfrac{\text{Area}}{s}$ \qquad Circumradius $R = \dfrac{abc}{4\cdot\text{Area}}$
+\end{formulaenv}
+
+\subsubsection{Equilateral Triangle (side $a$)}
+
+\begin{formulaenv}
+\[
+  h = \frac{\sqrt{3}}{2}a
+  \qquad
+  \text{Area} = \frac{\sqrt{3}}{4}a^2
+  \qquad
+  \text{Perimeter} = 3a
+\]
+\[
+  r = \frac{a}{2\sqrt{3}} = \frac{h}{3}
+  \qquad\qquad
+  R = \frac{a}{\sqrt{3}} = \frac{2h}{3}
+\]
+\end{formulaenv}
+
+\subsubsection{Right Triangle (legs $a, b$; hypotenuse $c$)}
+
+\begin{formulaenv}
+\[
+  c^2 = a^2 + b^2
+  \qquad
+  \text{Area} = \frac{1}{2}ab
+  \qquad
+  \text{Perimeter} = a+b+c
+\]
+\[
+  r = \frac{a+b-c}{2}
+  \qquad\qquad
+  R = \frac{c}{2}
+\]
+\end{formulaenv}
+
+\subsubsection{Isosceles Triangle (equal sides $a$, base $b$)}
+
+\[
+  h = \sqrt{a^2 - b^2/4}
+  \qquad
+  \text{Area} = \frac{b}{4}\sqrt{4a^2 - b^2}
+  \qquad
+  \text{Perimeter} = 2a + b
+\]
+
+\subsubsection{Similarity, Congruence \& Theorems}
+
+\begin{itemize}
+  \item \textbf{Similar:} Ratio of sides = medians = heights = circumradii; Ratio of areas $=$ (ratio of sides)$^2$. Tests: AA, SSS, SAS.
+  \item \textbf{Congruent:} Tests: SSS, SAS, AAS, ASA.
+  \item \textbf{Basic Proportionality (BPT):} $DE \parallel AB \;\Rightarrow\; \dfrac{AD}{DC} = \dfrac{BE}{EC}$
+  \item \textbf{Angle Bisector:} $\dfrac{BD}{CD} = \dfrac{AB}{AC}$ (internal); \; $\dfrac{AE}{BE} = \dfrac{AC}{BC}$ (external)
+\end{itemize}
+
+% -----------------------------------------------------------
+\subsection{Rectangle (length $l$, width $w$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+\draw[BS] (0,0) rectangle (4,2);
+\node[below] at (2,0) {$l$};
+\node[left] at (0,1) {$w$};
+\node[above] at (2,2.3) {Rectangle};
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = lw
+  \qquad
+  \text{Perimeter} = 2(l+w)
+  \qquad
+  \text{Diagonal} = \sqrt{l^2+w^2}
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Square (side $a$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+\draw[BS] (0,0) rectangle (2.5,2.5);
+\draw[DASH] (0,0) -- (2.5,2.5);
+\node[below] at (1.25,0) {$a$};
+\node[right] at (2.5,1.25) {$a$};
+\node[above] at (1.25,2.8) {Square};
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = a^2 = \frac{d^2}{2}
+  \qquad
+  \text{Perimeter} = 4a
+  \qquad
+  \text{Diagonal} = a\sqrt{2}
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Parallelogram (base $b$, side $a$, height $h$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+
+\coordinate(A) at (0,0);
+\coordinate(B) at (4,0);
+\coordinate(C) at (5,2);
+\coordinate(D) at (1,2);
+
+\draw[BS] (A)--(B)--(C)--(D)--cycle;
+
+\draw[DASH] (D)--(1,0);
+
+\node[below] at (2,0) {$b$};
+\node[left] at (0.5,1) {$a$};
+\node[right] at (1,1) {$h$};
+
+\node[above] at (2.5,2.3) {Parallelogram};
+
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = bh = ab\sin\theta
+  \qquad
+  \text{Perimeter} = 2(a+b)
+  \qquad
+  d_1^2 + d_2^2 = 2(a^2+b^2)
+\]
+\end{formulaenv}
+
+\newpage
+
+% -----------------------------------------------------------
+\subsection{Rhombus (side $a$, diagonals $d_1, d_2$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+
+\coordinate(A) at (0,0);
+\coordinate(B) at (2,2);
+\coordinate(C) at (4,0);
+\coordinate(D) at (2,-2);
+
+\draw[BS] (A)--(B)--(C)--(D)--cycle;
+
+\draw[DASH] (A)--(C);
+\draw[DASH] (B)--(D);
+
+\node[right] at (3,0.2) {$d_1$};
+\node[above] at (2,1.2) {$d_2$};
+
+\node[above] at (2,2.6) {Rhombus};
+
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = \frac{1}{2}d_1 d_2 = a^2\sin\theta
+  \qquad
+  \text{Perimeter} = 4a
+  \qquad
+  d_1^2 + d_2^2 = 4a^2
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Trapezoid (parallel sides $a, b$; height $h$; legs $c, d$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+
+\coordinate(A) at (0,0);
+\coordinate(B) at (4,0);
+\coordinate(C) at (3,2);
+\coordinate(D) at (1,2);
+
+\draw[BS] (A)--(B)--(C)--(D)--cycle;
+
+\draw[DASH] (2,0)--(2,2);
+
+\node[below] at (2,0) {$b$};
+\node[above] at (2,2) {$a$};
+\node[right] at (2,1) {$h$};
+
+\node[above] at (2,2.4) {Trapezoid};
+
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = \frac{1}{2}(a+b)h
+  \qquad
+  \text{Perimeter} = a+b+c+d
+  \qquad
+  \text{Median (mid-segment)} = \frac{a+b}{2}
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Kite (diagonals $d_1, d_2$; adjacent pairs of sides $a, b$)}
+% -----------------------------------------------------------
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+% Vertices
+\coordinate (Top) at (0,1.5);
+\coordinate (Right) at (1,0.8);
+\coordinate (Bottom) at (0,-1.5);
+\coordinate (Left) at (-1,0.8);
+
+% Draw the Kite sides
+\draw[thick] (Top) -- (Right) -- (Bottom) -- (Left) -- cycle;
+
+% Draw the dashed diagonals
+\draw[dashed] (Top) -- (Bottom);
+\draw[dashed] (Left) -- (Right);
+
+% Labels for Diagonals
+\node[left] at (0,-0.3) {$d_1$};
+\node[above] at (0.5,0.8) {$d_2$};
+
+% Labels for adjacent pairs of sides
+\node[above right] at (0.5,1.15) {$a$};
+\node[above left] at (-0.5,1.15) {$a$};
+\node[below right] at (0.5,-0.35) {$b$};
+\node[below left] at (-0.5,-0.35) {$b$};
+
+% Label at the bottom
+\node[anchor=north, yshift=-0.5cm] at (0,-1.5) {\textbf{Kite}};
+\end{tikzpicture}
+\end{center}
+
+\begin{formulaenv}
+\[
+  \text{Area} = \frac{1}{2}d_1 d_2
+  \qquad\qquad
+  \text{Perimeter} = 2(a+b)
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Circle (radius $r$)}
+% -----------------------------------------------------------
+
+\cdiag{%
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
+  \draw[BS, line width=1.0pt](0,0) circle(2.2cm);
+  % Diameter
+  \draw[DASH](-2.2,0)--(2.2,0);
+  \node[below] at (0,-0.15) {\scriptsize $d = 2r$};
+  % Radius
+  \draw[BS](0,0)--(1.556,1.556);
+  \node at (0.55,0.95) {\scriptsize $r$};
+  \fill(0,0) circle(2pt);
+  % Sector with angle theta
+  \fill[black!10](0,0)--(2.2,0) arc(0:55:2.2)--cycle;
+  \draw[BS](0,0)--(2.2,0);
+  \draw[BS](0,0)--({2.2*cos(55)},{2.2*sin(55)});
+  \draw[BS](0.6,0) arc(0:55:0.6);
+  \node at (0.85,0.28) {\scriptsize $\theta$};
+  \node at (1.5,0.7) {\scriptsize Sector};
+  % Arc label
+  \node[above right, font=\scriptsize] at ({2.2*cos(27)},{2.2*sin(27)}) {Arc};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\[
+  \text{Area} = \pi r^2
+  \qquad\qquad
+  \text{Circumference} = 2\pi r = \pi d
+\]
+\[
+  \text{Arc length} = \frac{\theta}{360} \times 2\pi r
+  \qquad\qquad
+  \text{Sector area} = \frac{\theta}{360} \times \pi r^2
+\]
+\[
+  \text{Minor segment area} = \frac{\theta}{360}\pi r^2 - \frac{1}{2}r^2\sin\theta
+  \qquad
+  \text{Major segment} = \pi r^2 - \text{minor segment}
+\]
+\end{formulaenv}
+
+\textbf{Circle equation:} $x^2 + y^2 + 2gx + 2fy + c = 0$;\quad Centre $= (-g,-f)$;\quad Radius $= \sqrt{g^2+f^2-c}$
+
+\subsubsection{Circle Theorems}
+
+\begin{itemize}
+  \item Perpendicular from centre to a chord bisects the chord.
+  \item Inscribed angle $= \tfrac{1}{2}$ central angle (same arc).
+  \item Two tangents from an external point are equal.
+  \item Power of a point: $AP \cdot AQ = AS \cdot AU$
+  \item Direct common tangent $= \sqrt{D^2 - (r_1-r_2)^2}$
+  \item Transverse common tangent $= \sqrt{D^2 - (r_1+r_2)^2}$
+  \item Cyclic quadrilateral: exterior angle $=$ opposite interior angle.
+  \[
+    \text{Area} = \sqrt{(s-a)(s-b)(s-c)(s-d)}, \quad s = \frac{a+b+c+d}{2}
+  \]
+\end{itemize}
+
+\newpage
+
+% -----------------------------------------------------------
+\subsection{Semi-circle and Ellipse}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.1]
+
+\draw[BS] (0,0) ellipse (3 and 1.5);
+
+\draw[DASH] (-3,0)--(3,0);
+\draw[DASH] (0,-1.5)--(0,1.5);
+
+\node[right] at (3,0) {$a$};
+\node[above] at (0,1.5) {$b$};
+
+\node[above] at (0,2) {Ellipse};
+
+\end{tikzpicture}
+}
+
+\begin{formulaenv}
+\textbf{Semi-circle:}
+\[
+  \text{Area} = \frac{\pi r^2}{2}
+  \qquad\qquad
+  \text{Perimeter} = r(\pi + 2)
+\]
+\textbf{Ellipse} (semi-axes $a, b$):
+\[
+  \text{Area} = \pi ab
+  \qquad\qquad
+  \text{Perimeter} \approx 2\pi\sqrt{\frac{a^2+b^2}{2}}
+\]
+\end{formulaenv}
+
+% -----------------------------------------------------------
+\subsection{Regular Polygon ($n$ sides, side length $s$)}
+% -----------------------------------------------------------
+
+\cdiag{
+\begin{tikzpicture}[scale=1.2]
+
+% =====================
+% Regular Polygon
+% =====================
+\begin{scope}[xshift=-3.5cm]
+
+\def\n{7}
+\def\r{1.8}
+
+\foreach \i in {1,...,\n}
+{
+\coordinate (P\i) at ({\r*cos(360/\n*\i)}, {\r*sin(360/\n*\i)});
+}
+
+\draw[BS] (P1)
+\foreach \i in {2,...,\n} { -- (P\i)}
+-- cycle;
+
+\coordinate (O) at (0,0);
+\fill (O) circle (1.5pt);
+
+\draw[BS] (O)--(P1);
+\node[right] at (0.8,0.2) {$R$};
+
+\draw[DIM] (P1)--(P2);
+\node[above] at ($(P1)!0.5!(P2)$) {$s$};
+
+\node[below] at (0,-2.4) {Regular Polygon};
+
+\end{scope}
+
+% =====================
+% Regular Hexagon
+% =====================
+\begin{scope}[xshift=3.5cm]
+
+\def\r{1.8}
+
+\foreach \i in {1,...,6}
+{
+\coordinate (H\i) at ({\r*cos(60*\i)}, {\r*sin(60*\i)});
+}
+
+\draw[BS] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+
+\coordinate (C) at (0,0);
+\fill (C) circle (1.5pt);
+
+\foreach \i in {1,...,6}
+\draw[DASH] (C)--(H\i);
+
+\draw[BS] (C)--(H1);
+\node[right] at (0.8,0.2) {$a$};
+
+\node[below] at (0,-2.4) {Regular Hexagon};
+
+\end{scope}
+
+\end{tikzpicture}
+}
+
+
+\begin{formulaenv}
+\[
+  \text{Perimeter} = ns
+  \qquad
+  \text{Interior angle} = \frac{(n-2) \times 180^\circ }{n}
+  \qquad
+  \text{Exterior angle} = \frac{360^\circ }{n}
+\]
+\[
+  \text{Sum of interior angles} = 180(n-2)^\circ 
+  \qquad
+  \text{Number of diagonals} = \frac{n(n-3)}{2}
+\]
+\[
+  \text{Circumradius } R = \frac{s}{2\sin(\pi/n)}
+  \qquad
+  \text{Inradius } r = \frac{s}{2\tan(\pi/n)}
+  \qquad
+  \text{Area} = \frac{1}{4}ns^2\cot\!\left(\frac{\pi}{n}\right)
+\]
+\end{formulaenv}
+
+\textbf{Regular Hexagon} (side $a$): Area $= \dfrac{3\sqrt{3}}{2}a^2$, Perimeter $= 6a$, each interior $= 120^\circ $.
+
+% -----------------------------------------------------------
+\subsection{3D Solids}
+% -----------------------------------------------------------
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.72, every node/.style={font=\scriptsize}]
+  %% ── Cube ──
+  \begin{scope}[xshift=-8cm]
+    \def\a{2.2}
+    \coordinate(O1)   at (0,0);
+    \coordinate(A1)   at (\a,0);
+    \coordinate(B1)   at (\a,\a);
+    \coordinate(C1)   at (0,\a);
+    \coordinate(O1t)  at (0.6,0.6);
+    \coordinate(A1t)  at ({\a+0.6},0.6);
+    \coordinate(B1t)  at ({\a+0.6},{\a+0.6});
+    \coordinate(C1t)  at (0.6,{\a+0.6});
+    % back/top faces (lighter)
+    \fill[black!6](C1)--(B1)--(B1t)--(C1t)--cycle;
+    \fill[black!6](B1)--(A1)--(A1t)--(B1t)--cycle;
+    \fill[black!10](C1t)--(B1t)--(A1t)--(O1t)--cycle;
+    % edges
+    \draw[BS](O1)--(A1)--(B1)--(C1)--cycle;        % front
+    \draw[BS](O1t)--(A1t)--(B1t)--(C1t)--cycle;    % back
+    \draw[BS](O1)--(O1t); \draw[BS](A1)--(A1t);
+    \draw[BS](B1)--(B1t); \draw[BS](C1)--(C1t);
+    \draw[DIM](0,-0.5)--(\a,-0.5) node[midway,below]{$a$};
+    \node[below] at (1.1,-0.9){Cube};
+  \end{scope}
+
+  %% ── Cylinder ──
+  \begin{scope}[xshift=-1.5cm]
+    \draw[BS](0,0) ellipse(1.2 and 0.38);
+    \draw[BS](0,3.0) ellipse(1.2 and 0.38);
+    \draw[BS](-1.2,0)--(-1.2,3.0);
+    \draw[BS](1.2,0)--(1.2,3.0);
+    \draw[DIM](1.6,0)--(1.6,3.0) node[midway,right]{$h$};
+    \draw[DIM](0,3.55)--(1.2,3.55) node[midway,above]{$r$};
+    \draw[DASH](0,3.55)--(0,3.0);
+    \node[below] at (0,-0.5){Cylinder};
+  \end{scope}
+
+  %% ── Cone ──
+  \begin{scope}[xshift=4.5cm]
+    \draw[BS](0,0) ellipse(1.3 and 0.40);
+    \draw[BS](-1.3,0)--(0,3.2)--(1.3,0);
+    \draw[DASH](0,0)--(0,3.2);
+    \draw[DIM](-2.0,0)--(-2.0,3.2) node[midway,left]{$h$};
+    \draw[DIM](0,3.6)--(1.3,3.6) node[midway,above]{$r$};
+    \draw[DASH](0,3.6)--(0,3.2);
+    \draw[BS, line width=0.6pt](0,3.2)--(1.3,0);
+    \node[right] at (0.9,1.8){$l$};
+    \node[below] at (0,-0.5){Cone};
+  \end{scope}
+
+  %% ── Sphere ──
+  \begin{scope}[xshift=10cm, yshift=1.5cm]
+    \draw[BS](0,0) circle(1.8cm);
+    \draw[DASH](0,0) ellipse(1.8 and 0.55);
+    \draw[BS](0,0)--(1.273,1.273);
+    \fill(0,0) circle(2pt);
+    \node at (0.5,0.75){$r$};
+    \node[below] at (0,-2.0){Sphere};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+\textbf{Solid} & \textbf{Volume} & \textbf{Total SA} & \textbf{Lateral / Curved SA} \\[4pt]
+Cube (side $a$)     & $a^3$                        & $6a^2$               & $4a^2$ \\[3pt]
+Cuboid ($l,b,h$)    & $lbh$                        & $2(lb+bh+lh)$        & $2(l+b)h$ \\[3pt]
+Cylinder            & $\pi r^2 h$                  & $2\pi r(r+h)$        & $2\pi rh$ \\[3pt]
+Cone ($l=\sqrt{r^2+h^2}$) & $\tfrac{1}{3}\pi r^2 h$ & $\pi r(l+r)$    & $\pi rl$ \\[3pt]
+Cone frustum        & $\tfrac{\pi h}{3}(R^2+Rr+r^2)$ & $\pi(R^2+r^2+Rl+rl)$ & $\pi(R+r)l$ \\[3pt]
+Sphere              & $\tfrac{4}{3}\pi r^3$        & $4\pi r^2$           & -- \\[3pt]
+Hemisphere          & $\tfrac{2}{3}\pi r^3$        & $3\pi r^2$           & $2\pi r^2$ \\[3pt]
+Prism               & $A_b h$                      & $2A_b + P_b h$       & $P_b h$ \\[3pt]
+Pyramid             & $\tfrac{1}{3}A_b h$          & $A_b + \tfrac{1}{2}P_b l$ & $\tfrac{1}{2}P_b l$ \\
+\end{tabular}
+\end{formulaenv}
+
+\textit{($l$ = slant height; $R, r$ = top/bottom radii of frustum; $A_b, P_b$ = base area, perimeter)}
+
+\subsection{Quick Reference — All 2D Shapes}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, every node/.style={anchor=north, font=\small, yshift=-0.3cm}]
+
+% --- Row 1 ---
+% Generic Scalene Triangle (Clearly different from Equilateral)
+\begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) -- (2.5,0) -- (0.8,1.8) -- cycle;
+    \node at (1.25,0) {Triangle};
+\end{scope}
+
+% Equilateral Triangle (All sides equal)
+\begin{scope}[shift={(4.5,0)}]
+    \draw[thick] (0,0) -- (2,0) -- (1,1.732) -- cycle;
+    \node at (1,0) {Equilateral};
+\end{scope}
+
+% Right Triangle
+\begin{scope}[shift={(8.5,0)}]
+    \draw[thick] (0,0) -- (2,0) -- (0,1.8) -- cycle;
+    \draw[thick] (0.2,0) -- (0.2,0.2) -- (0,0.2);
+    \node at (1,0) {Right Triangle};
+\end{scope}
+
+% Rectangle
+\begin{scope}[shift={(12.5,0)}]
+    \draw[thick] (0,0.1) rectangle (3,1.7);
+    \node at (1.5,0.1) {Rectangle};
+\end{scope}
+
+% --- Row 2 ---
+\begin{scope}[shift={(0,-4.5)}]
+    \draw[thick] (0,0) rectangle (2,2);
+    \node at (1,0) {Square};
+\end{scope}
+
+% Parallelogram (Fixed spacing/width)
+\begin{scope}[shift={(4.5,-4.5)}]
+    \draw[thick] (0,0) -- (2.2,0) -- (3,1.6) -- (0.8,1.6) -- cycle;
+    \node at (1.5,0) {Parallelogram};
+\end{scope}
+
+\begin{scope}[shift={(8.5,-4.5)}]
+    \draw[thick] (1,2) -- (2,1) -- (1,0) -- (0,1) -- cycle;
+    \node at (1,0) {Rhombus};
+\end{scope}
+
+\begin{scope}[shift={(12.5,-4.5)}]
+    \draw[thick] (0,0) -- (3,0) -- (2.3,1.6) -- (0.7,1.6) -- cycle;
+    \node at (1.5,0) {Trapezoid};
+\end{scope}
+
+% --- Row 3 ---
+% Corrected Kite: Centered and "Long-Tail"
+\begin{scope}[shift={(0,-9.5)}]
+    \draw[thick] (1,2.5) -- (2,1.7) -- (1,0) -- (0,1.7) -- cycle;
+    \node at (1,0) {Kite};
+\end{scope}
+
+\begin{scope}[shift={(4.5,-9.5)}]
+    \draw[thick] (1.2,1.2) circle (1.1);
+    \node at (1.2,0) {Circle};
+\end{scope}
+
+\begin{scope}[shift={(8.5,-9.5)}]
+    \draw[thick] (0,0.5) arc (180:0:1.5);
+    \draw[thick] (0,0.5) -- (3,0.5);
+    \node at (1.5,0.5) {Semi-circle};
+\end{scope}
+
+\begin{scope}[shift={(12.5,-9.5)}]
+    \foreach \i in {1,...,6}
+        \coordinate (P\i) at ({1.1*cos(60*\i)+1.5},{1.1*sin(60*\i)+1.2});
+    \draw[thick] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+    \node at (1.5,0) {Hexagon};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llll}
+\toprule
+\textbf{Shape} & \textbf{Area} & \textbf{Perimeter / Circumf.} & \textbf{Special lengths} \\
+\midrule
+Triangle            & $\tfrac{1}{2}bh$              & $a+b+c$          & $r=\text{Area}/s$, $R=abc/4\cdot\text{Area}$ \\
+Equil.\ Triangle    & $\tfrac{\sqrt{3}}{4}a^2$      & $3a$             & $h=\tfrac{\sqrt{3}}{2}a$ \\
+Right Triangle      & $\tfrac{1}{2}ab$              & $a+b+c$          & $c=\sqrt{a^2+b^2}$ \\
+Rectangle           & $lw$                          & $2(l+w)$         & $d=\sqrt{l^2+w^2}$ \\
+Square              & $a^2$                         & $4a$             & $d=a\sqrt{2}$ \\
+Parallelogram       & $bh$                          & $2(a+b)$         & $d_1^2+d_2^2=2(a^2+b^2)$ \\
+Rhombus             & $\tfrac{1}{2}d_1 d_2$         & $4a$             & $d_1^2+d_2^2=4a^2$ \\
+Trapezoid           & $\tfrac{1}{2}(a+b)h$          & $a+b+c+d$        & Median $= \tfrac{a+b}{2}$ \\
+Kite                & $\tfrac{1}{2}d_1 d_2$         & $2(a+b)$         & -- \\
+Circle              & $\pi r^2$                     & $2\pi r$         & -- \\
+Semi-circle         & $\tfrac{1}{2}\pi r^2$         & $r(\pi+2)$       & -- \\
+Reg.\ Hexagon       & $\tfrac{3\sqrt{3}}{2}a^2$     & $6a$             & -- \\
+Ellipse             & $\pi ab$                      & $\approx 2\pi\sqrt{\tfrac{a^2+b^2}{2}}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Set Theory \& Venn Diagrams}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Properties of Sets}
+
+\begin{itemize}
+  \item $A \cup (B \cup C) = (A \cup B) \cup C$ \quad (Associativity)
+  \item $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ \quad (Distributivity)
+  \item $A \cup \emptyset = A$ \quad $A \cap U = A$
+\end{itemize}
+
+\subsection{Venn Diagram — Three Sets}
+
+\cdiag{%
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Universal set boundary
+  \draw[BS, line width=1.0pt, rounded corners=5pt](-5,-3.6)rectangle(5,3);
+  \node at (4.2,2.4){$U$};
+  % Three circles
+  \draw[BS, line width=1.0pt](-1.2, 0.6)circle(2.1cm);  % A
+  \draw[BS, line width=1.0pt]( 1.2, 0.6)circle(2.1cm);  % B
+  \draw[BS, line width=1.0pt]( 0.0,-1.2)circle(2.1cm);  % C
+  % Labels inside only-regions
+  \node at (-2.0, 1.6){\textbf{A}};
+  \node at ( 2.0, 1.6){\textbf{B}};
+  \node at ( 0.0,-2.0){\textbf{C}};
+  % Intersection labels
+
+\node[font=\scriptsize, align=center] at (0.0,1.6){$A\cap B$\\only};
+
+\node[font=\scriptsize, align=center] at (1.2,-0.5){$B\cap C$\\only};
+
+\node[font=\scriptsize, align=center] at (-1.3,-0.5){$A\cap C$\\only};
+
+\node[font=\scriptsize\bfseries] at (0,0.3){$A\cap B\cap C$};
+
+  % Outside label
+  \node[font=\scriptsize] at (-4.0,-4.1){Outside $A\cup B\cup C$};
+\end{tikzpicture}%
+}
+
+\begin{formulaenv}
+\[
+  n(A \cup B) = n(A) + n(B) - n(A \cap B)
+\]
+\[
+  n(A \cup B \cup C) = n(A)+n(B)+n(C)-n(A\cap B)-n(B\cap C)-n(C\cap A)+n(A\cap B\cap C)
+\]
+\end{formulaenv}
+
+\subsection{Maximising and Minimising Overlap}
+
+\begin{itemize}
+  \item \textbf{Maximise overlap}: minimise the union; set pairwise intersections (excl.\ triple) to zero.
+  \[
+    \text{Surplus} = n(A) + n(B) + n(C) - n(A \cup B \cup C)
+  \]
+  \item \textbf{Minimise overlap}: maximise the union; set pairwise intersections to their maximum.
+\end{itemize}
+
+\subsection{Other Set Identities}
+
+\[
+  A' = U - A \qquad n(A-B) = n(A) - n(A \cap B) \qquad A - B = A \cap B'
+\]
+\[
+  (A-B) \cup B = A \cup B \qquad B - A = A' \cap B
+\]
+
+
+\newpage
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Number System}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{HCF and LCM}
+
+\begin{formulaenv}
+\[
+  \text{HCF} \times \text{LCM} = \text{Product of two numbers}
+\]
+\end{formulaenv}
+
+\begin{itemize}
+  \item Greatest divisor giving remainders $x_1,x_2,x_3$ for $a,b,c$: $\text{HCF}(a-x_1,\; b-x_2,\; c-x_3)$
+  \item Greatest divisor giving \emph{same} remainder for $a,b,c$: $\text{HCF}(c-b,\; c-a,\; b-a)$
+  \item If $\text{HCF}(X,Y)=1$ and $N$ divisible by both $X$ and $Y$, then $N$ divisible by $XY$.
+\end{itemize}
+
+\subsection{Primes \& Composites}
+
+\begin{itemize}
+  \item \textbf{Prime}: exactly 2 factors. \quad \textbf{Composite}: more than 2 factors. \quad $0$ and $1$: neither.
+  \item \textbf{25 primes} below 100.
+  \item For any integer $a$ and prime $p$: $a^p - a$ is divisible by $p$.
+  \item All primes $> 3$ are of the form $6k \pm 1$.
+\end{itemize}
+
+\subsection{Number of Factors}
+
+\begin{formulaenv}
+For $N = a^p \cdot b^q \cdot c^r \cdots$:
+\[
+  \text{Number of factors} = (p+1)(q+1)(r+1)\cdots
+\]
+\[
+  \text{Sum of factors} = \frac{a^{p+1}-1}{a-1} \cdot \frac{b^{q+1}-1}{b-1} \cdot \frac{c^{r+1}-1}{c-1} \cdots
+\]
+\[
+  \text{Product of factors} = N^{\,\text{(number of factors)}/2}
+\]
+\end{formulaenv}
+
+\begin{itemize}
+  \item Odd number of factors $\Longleftrightarrow$ $N$ is a perfect square.
+  \item For $N = 2^p \cdot a^q \cdots$: even factors $= p(1+q)\cdots$; odd factors $= (1+q)\cdots$
+  \item Highest power of $n$ in $m!$: $\;\lfloor m/n \rfloor + \lfloor m/n^2 \rfloor + \lfloor m/n^3 \rfloor + \cdots$
+  \item Trailing zeros in $n!$ = highest power of 5 in $n!$
+  \item Number of digits in $a^b$: $\;\lfloor b \log_{10} a \rfloor + 1$
+\end{itemize}
+
+\subsection{Divisibility Rules}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{cl}
+\toprule
+\textbf{Divisor} & \textbf{Rule} \\
+\midrule
+2  & Last digit even \\
+4  & Last 2 digits divisible by 4 \\
+8  & Last 3 digits divisible by 8 \\
+16 & Last 4 digits divisible by 16 \\
+3  & Sum of digits divisible by 3 \\
+9  & Sum of digits divisible by 9 \\
+27 & Sum of blocks of 3 digits (right to left) divisible by 27 \\
+11 & (Sum of odd-position digits) $-$ (sum of even-position digits) $= 0$ or $11k$ \\
+7  & Remove last digit, double it, subtract from remainder; repeat \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Divisibility Identities}
+
+\begin{itemize}
+  \item $a^n - b^n$: always divisible by $(a-b)$; also by $(a+b)$ if $n$ is even.
+  \item $a^n + b^n$: divisible by $(a+b)$ if $n$ is odd; not if $n$ is even.
+\end{itemize}
+
+\subsection{Cyclicity (Last Digit of $a^n$)}
+
+\begin{enumerate}
+  \item Find cyclicity (period) $x$ of the last digit of $a$.
+  \item Compute $r = n \bmod x$.
+  \item Last digit $= a^r$ (if $r > 0$); or $a^x$ (if $r = 0$).
+\end{enumerate}
+Example: cyclicity of $2 = 4$ (cycle: $2, 4, 8, 6$). \quad For $2^{10}$: $r = 10 \bmod 4 = 2$, so last digit $= 4$.
+
+\subsection{Algebraic Identities}
+
+\begin{formulaenv}
+\[
+  (a+b)(a-b) = a^2 - b^2
+  \qquad
+  (a \pm b)^2 = a^2 \pm 2ab + b^2
+\]
+\[
+  (a+b+c)^2 = a^2+b^2+c^2+2(ab+bc+ca)
+\]
+\[
+  a^3 + b^3 = (a+b)(a^2 - ab + b^2)
+  \qquad
+  a^3 - b^3 = (a-b)(a^2 + ab + b^2)
+\]
+\[
+  a^3+b^3+c^3 - 3abc = (a+b+c)(a^2+b^2+c^2 - ab - bc - ca)
+\]
+\[
+  a+b+c = 0 \;\Rightarrow\; a^3+b^3+c^3 = 3abc
+\]
+\end{formulaenv}
+
+\subsection{Base Conversion}
+
+\begin{itemize}
+  \item Decimal $\to$ base $b$: repeatedly divide by $b$; remainders read right to left.
+  \item Base $b \to$ decimal: $\sum d_i \cdot b^i$ (position $i$ from right, starting at 0).
+  \item Divisibility by $(b-1)$: check if digit-sum (in base $b$) is divisible by $(b-1)$.
+\end{itemize}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Remainder Theorems}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Fermat's Little Theorem}
+
+\begin{formulaenv}
+For prime $p$ and any integer $a$:
+\[
+  a^p - a \;\text{ is divisible by }\; p
+\]
+If additionally $\gcd(a,p) = 1$:
+\[
+  a^{p-1} \equiv 1 \pmod{p}
+\]
+\end{formulaenv}
+
+\subsection{Euler's Theorem}
+
+\begin{formulaenv}
+Euler's totient: $\;\phi(N) = N\!\left(1-\dfrac{1}{a}\right)\!\left(1-\dfrac{1}{b}\right)\cdots$
+\quad (where $a,b,\ldots$ are the distinct prime factors of $N$)
+
+\medskip
+If $\gcd(M,N) = 1$:
+\[
+  M^{\phi(N)} \equiv 1 \pmod{N}
+\]
+\textit{(When $N$ is prime, $\phi(N)=N-1$, which reduces to Fermat's theorem.)}
+\end{formulaenv}
+
+\subsection{Wilson's Theorem}
+
+\begin{formulaenv}
+For prime $p$:
+\[
+  (p-1)! \equiv (p-1) \pmod{p}
+\]
+Equivalently, $(p-1)! + 1$ is divisible by $p$. \quad \textit{Example: $4! = 24 \equiv 4 \pmod{5}$.}
+\end{formulaenv}
+
+\subsection{Chinese Remainder Theorem}
+
+\begin{formulaenv}
+If $N = ab$, $\gcd(a,b) = 1$, $M \bmod a = r_1$, $M \bmod b = r_2$, and $ax + by = 1$, then:
+\[
+  M \bmod N = a r_2 x + b r_1 y
+\]
+\end{formulaenv}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Permutations \& Combinations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Core Formulas}
+
+\begin{formulaenv}
+\[
+  n! = n(n-1)(n-2)\cdots1, \qquad 0! = 1! = 1
+\]
+\[
+  {}^nP_r = \frac{n!}{(n-r)!}
+  \qquad\qquad
+  {}^nC_r = \frac{n!}{(n-r)!\; r!}
+\]
+\[
+  {}^nC_r = {}^nC_{n-r}
+  \qquad\qquad
+  \sum_{k=0}^{n} {}^nC_k = 2^n
+\]
+\end{formulaenv}
+
+\subsection{Arrangements}
+
+\begin{itemize}
+  \item $n$ distinct items in a row: $n!$
+  \item $n$ items with $a$ of type 1, $b$ of type 2, $c$ of type 3 repeated: $\dfrac{n!}{a!\, b!\, c!}$
+  \item Circular: $(n-1)!$ \qquad Necklace/bracelet: $\dfrac{(n-1)!}{2}$
+  \item $n$ distinct items into $r$ distinct slots (ordered): $\dfrac{(n+r-1)!}{(r-1)!}$
+\end{itemize}
+
+\subsection{Integral Solutions}
+
+\begin{itemize}
+  \item $x_1 + x_2 + \cdots + x_n = s$, \textbf{positive} integers: $\;{}^{s-1}C_{n-1}$
+  \item $x_1 + x_2 + \cdots + x_n = s$, \textbf{non-negative} integers: $\;{}^{n+s-1}C_{n-1}$
+\end{itemize}
+
+\subsection{Derangements}
+
+Number of permutations of $n$ items such that no item is in its original position:
+\[
+  D_n = n!\left(\frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \cdots + \frac{(-1)^n}{n!}\right)
+\]
+
+\subsection{Rank of a Word}
+
+Arrange letters alphabetically. If $x$ letters precede the first letter of the word:
+\[
+  \text{Rank} = x \cdot (n-1)! \;+\; y \cdot (n-2)! \;+\; \cdots \;+\; 1
+\]
+
+\subsection{Sum of All Permutations}
+
+If all $n!$ permutations of $n$ distinct digits are added:
+\[
+  \text{Sum} = (n-1)! \times (\text{sum of the } n \text{ digits}) \times \underbrace{111\cdots1}_{n \text{ ones}}
+\]
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Probability \& Bayes' Theorem}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Basic Definitions}
+
+\begin{formulaenv}
+\[
+  P(A) = \frac{\text{Favourable outcomes}}{\text{Total outcomes}}
+  \qquad
+  0 \leq P(A) \leq 1
+  \qquad
+  P(A) + P(A') = 1
+\]
+\[
+  P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\]
+\textbf{Independent events:} $P(A \cap B) = P(A) \cdot P(B)$
+\end{formulaenv}
+
+\subsection{Conditional Probability}
+
+\begin{formulaenv}
+\[
+  P(B \mid A) = \frac{P(A \cap B)}{P(A)}
+\]
+\end{formulaenv}
+
+\subsection{Law of Total Probability}
+
+\[
+  P(A) = P(A \mid B)\,P(B) \;+\; P(A \mid B')\,P(B')
+\]
+
+\subsection{Bayes' Theorem}
+
+\begin{formulaenv}
+\[
+  P(B \mid A) = \frac{P(A \mid B)\cdot P(B)}{P(A)}
+\]
+where:
+\begin{itemize}[topsep=2pt, itemsep=3pt]
+  \item $P(A \mid B)$ = likelihood of $A$ given $B$
+  \item $P(B)$ = prior probability of $B$
+  \item $P(A)$ = marginal (total) probability of $A$
+  \item $P(B \mid A)$ = posterior probability of $B$ given $A$
+\end{itemize}
+\end{formulaenv}
+
+\cdiag{%
+\begin{tikzpicture}[scale=1.3, every node/.style={font=\small}]
+  \draw[BS, line width=1.0pt, rounded corners=4pt](-5,-2.2)rectangle(5,2.2);
+  \node at (4.2,1.7){$S$};
+  % Circles
+  \fill[black!10](-1.3,0)circle(1.7cm);
+  \fill[black!10]( 1.3,0)circle(1.7cm);
+  \begin{scope}
+    \clip(-1.3,0)circle(1.7cm);
+    \fill[black!25](1.3,0)circle(1.7cm);
+  \end{scope}
+  \draw[BS, line width=1.0pt](-1.3,0)circle(1.7cm);
+  \draw[BS, line width=1.0pt]( 1.3,0)circle(1.7cm);
+  \node at (-2.5, 0){\textbf{A}};
+  \node at ( 2.5, 0){\textbf{B}};
+  \node at ( 0,   0){\scriptsize $A\cap B$};
+  \node[below] at (0,-2.5){\small $P(A\cup B)=P(A)+P(B)-P(A\cap B)$};
+\end{tikzpicture}%
+}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
